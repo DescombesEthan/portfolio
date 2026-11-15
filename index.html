@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ethan Descombes — 3D Portfolio</title>
+<title>Ethan Descombes — 3D Generalist Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
     --surface2:#242019;
     --fg:#ece7dc;
     --fg-dim:#928a78;
-    --fg-faint:#5c5648;
+    --fg-faint:#8a8270;
     --accent:#c39a5c;
     --accent-dim:#7a6640;
     --border:rgba(236,231,220,0.09);
@@ -51,6 +51,9 @@
     color:var(--fg); text-decoration:none;
   }
   .nav-mark span{color:var(--accent);}
+  .nav-mark{display:inline-flex; align-items:center;}
+  .nav-egg{display:inline-block; margin-right:.6rem; flex:none;}
+  .nav-egg img{display:block; width:30px; height:30px; object-fit:contain; background:#0b0b0b; padding:3px;}
   .nav-contact-link{
     font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase;
     color:var(--fg-dim); text-decoration:none; transition:color .25s;
@@ -122,22 +125,26 @@
   }
   .tabs{
     display:flex; gap:2.5rem;
-    padding:0 clamp(1.5rem,5vw,3.5rem);
-    margin-bottom:3rem;
+    position:sticky; top:var(--nav-h,4.6rem); z-index:90;
+    padding:1.2rem clamp(1.5rem,5vw,3.5rem) 0;
+    margin:0 0 3rem;
+    background:var(--bg);
     border-bottom:1px solid var(--border);
   }
   .tab{
     background:none; border:none; cursor:pointer;
     font-family:'Fraunces',serif; font-weight:400; letter-spacing:-0.01em;
-    font-size:clamp(1.8rem,4vw,2.6rem);
-    color:var(--fg-faint);
-    padding:0 0 1.5rem 0;
+    font-size:clamp(1.25rem,2.6vw,1.9rem);
+    color:var(--fg-dim);
+    padding:0 0 1rem 0;
     border-bottom:2px solid transparent;
     margin-bottom:-1px;
     transition:color .25s, border-color .25s;
   }
-  .tab:hover{color:var(--fg-dim);}
+  .tab:hover{color:var(--fg);}
   .tab.active{color:var(--fg); border-bottom-color:var(--accent);}
+  .tab:focus-visible{outline:2px solid var(--accent); outline-offset:4px;}
+  .work{padding-top:2rem; scroll-margin-top:var(--nav-h,4.6rem);}
   .tab-panel{display:none; scroll-margin-top:5.5rem;}
   .tab-panel.active{display:block;}
 
@@ -268,22 +275,25 @@
 
   /* ---------- CONTACT ---------- */
   footer{
-    padding:6rem clamp(1.5rem,5vw,3.5rem) 3rem;
+    min-height:calc(100svh - var(--nav-h,4.6rem));
+    scroll-margin-top:var(--nav-h,4.6rem);
+    padding:5rem clamp(1.5rem,5vw,3.5rem) 2.5rem;
     border-top:1px solid var(--border);
-    display:flex; flex-direction:column; gap:2.5rem;
+    display:flex; flex-direction:column; gap:2rem;
   }
-  footer h2{font-size:clamp(2rem,5vw,3.4rem); max-width:14ch;}
-  .contact-row{
-    display:flex; flex-wrap:wrap; gap:2.5rem; justify-content:space-between; align-items:flex-end;
-  }
-  .contact-links{display:flex; flex-direction:column; gap:0.6rem;}
+  .contact-main{margin:auto 0; display:flex; flex-direction:column; gap:2rem;}
+  .contact-eyebrow{font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:#d9a85a;}
+  .contact-pitch{font-size:clamp(.95rem,1.4vw,1.1rem); line-height:1.6; color:var(--fg-dim); max-width:46ch;}
+  .contact-links{display:flex; flex-direction:column; gap:1.2rem;}
   .contact-links a{
-    color:var(--fg); text-decoration:none; font-size:0.95rem;
-    border-bottom:1px solid var(--border-strong); padding-bottom:0.15rem; width:fit-content;
+    font-family:'Fraunces',serif; color:var(--fg); text-decoration:none;
+    font-size:clamp(1.2rem,5.4vw,3.6rem); line-height:1.1; overflow-wrap:anywhere;
+    border-bottom:1px solid var(--border-strong); padding:.35rem 0 .3rem; width:fit-content; max-width:100%;
     transition:color .2s, border-color .2s;
   }
-  .contact-links a:hover{color:var(--accent); border-color:var(--accent);}
-  .foot-meta{font-size:0.65rem; color:var(--fg-faint); letter-spacing:0.06em;}
+  .contact-links a.contact-secondary{font-size:clamp(1.2rem,3vw,2rem);}
+  .contact-links a:hover{color:#d9a85a; border-color:#d9a85a;}
+  .foot-meta{font-size:.72rem; color:var(--fg-faint); letter-spacing:.06em;}
 
   /* ---------- LIGHTBOX ---------- */
   .lightbox{
@@ -384,6 +394,8 @@
   .lookdev-card{min-width:0;background:var(--surface);border:1px solid var(--border-strong);}
   .lookdev-card video{display:block;width:100%;height:auto;max-height:70svh;aspect-ratio:16/9;object-fit:contain;background:#0c0b08;}
   .lookdev-card figcaption{padding:1.3rem 1.5rem;}
+  .lookdev-still{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0c0b08;cursor:zoom-in;}
+  .lookdev-still:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
   .lookdev-card h3{font-size:1.5rem;margin-bottom:.5rem;}
   #panel-fx .lookdev-card figcaption{position:relative;padding-bottom:2.4rem;}
   .tutorial-credit{position:absolute;right:1rem;bottom:.7rem;font-size:.6rem;letter-spacing:.06em;color:var(--fg-faint);text-decoration:none;}
@@ -393,20 +405,9 @@
   @media(max-width:640px){.lookdev-grid{grid-template-columns:1fr;}}
 
   .tabs{gap:clamp(1rem,4vw,2.5rem);}
-  @media(max-width:480px){.tabs{padding:0;}.tab{font-size:clamp(1.2rem,5.5vw,1.8rem);}}
+  @media(max-width:480px){.tab{font-size:1.2rem;}}
   .scroll-hint-arrow{writing-mode:horizontal-tb;display:inline-block;}
 
-  .section-rail{position:fixed;left:1rem;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:.4rem;padding:.5rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;box-shadow:0 6px 24px #0003;}
-  .section-rail button,.section-rail a{display:block;background:transparent;border:1px solid transparent;color:var(--fg-dim);font:inherit;font-size:.68rem;text-decoration:none;text-align:left;padding:.75rem .6rem;cursor:pointer;white-space:nowrap;}
-  .section-rail button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent-dim);}
-  .section-rail button:hover,.section-rail a:hover{color:var(--fg);}
-  .section-rail button:focus-visible,.section-rail a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  @media(min-width:1000px){body{padding-left:130px;}nav{left:130px;}}
-  @media(max-width:999px){
-    body{padding-bottom:85px;}
-    .section-rail{left:50%;top:auto;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);flex-direction:row;gap:.15rem;max-width:calc(100vw - 1rem);}
-    .section-rail button,.section-rail a{padding:.65rem .6rem;}
-  }
 
   .antre-breakdown{display:block;width:100%;height:auto;max-height:calc(100svh - 8rem);aspect-ratio:16/9;object-fit:contain;background:#0c0b08;}
   .antre-stage[hidden],.antre-breakdown[hidden]{display:none;}
@@ -435,50 +436,231 @@
   #antreSlider::-moz-range-thumb{width:48px;height:26px;border:0;border-radius:1px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26' viewBox='0 0 48 26'%3E%3Cpath d='M14 13h20m-7-7 7 7-7 7' fill='none' stroke='%2315130f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center no-repeat;cursor:ew-resize;}
 
   #antreSlider{background:linear-gradient(to right,var(--accent-dim) 0%,var(--accent-dim) var(--progress,0%),var(--surface2) var(--progress,0%),var(--surface2) 100%);}
+
+  /* ---------- INTRO (photo collée, noir et blanc) ---------- */
+  .intro{
+    position:relative; height:100vh; height:100svh; min-height:560px;
+    overflow:hidden; color:var(--fg);
+    background:
+      linear-gradient(90deg, rgba(21,19,15,.9) 0%, rgba(21,19,15,.62) 32%, rgba(21,19,15,.12) 62%, rgba(21,19,15,0) 100%),
+      linear-gradient(180deg, rgba(21,19,15,.35) 0%, rgba(21,19,15,0) 18%, rgba(21,19,15,0) 72%, var(--bg) 100%),
+      url('images/intro-bg-day.jpg') 62% center / cover no-repeat, var(--bg);
+  }
+  .intro-reel{
+    position:absolute; z-index:2; right:clamp(1rem,5vw,3.5rem); top:50%; transform:translateY(-50%);
+    width:min(40vw,560px); aspect-ratio:16/9;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem;
+    background:rgba(21,19,15,.55); backdrop-filter:blur(6px);
+    border:1px solid var(--accent-dim); color:var(--fg); cursor:pointer; font:inherit;
+    transition:border-color .25s, background-color .25s;
+  }
+  .intro-reel{border-color:rgba(217,168,90,.7); box-shadow:0 20px 50px rgba(0,0,0,.55); background:#000;}
+  .intro-reel:hover{border-color:var(--accent); background:#0b0a08;}
+  .intro-reel:focus-visible{outline:2px solid var(--accent); outline-offset:4px;}
+  .intro-reel[hidden]{display:none;}
+  .reel-play{width:68px; height:68px; border-radius:50%; border:1px solid var(--accent); position:relative;}
+  .reel-play{background:#d9a85a; border-color:#d9a85a; box-shadow:0 6px 18px rgba(0,0,0,.45);}
+  .reel-play::after{content:""; position:absolute; left:52%; top:50%; transform:translate(-40%,-50%);
+    border-left:18px solid #15130f; border-top:11px solid transparent; border-bottom:11px solid transparent;}
+  .reel-meta{display:flex; flex-direction:column; align-items:center; gap:.3rem;}
+  .reel-title{text-shadow:0 2px 10px rgba(0,0,0,.7); font-family:'Fraunces',serif; font-size:1.3rem;}
+  .reel-sub{text-shadow:0 1px 6px rgba(0,0,0,.8); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--fg-dim);}
+  .reel-modal{position:fixed; inset:0; z-index:1100; background:#000; display:flex; align-items:center; justify-content:center; padding:4vw;}
+  .reel-modal[hidden]{display:none;}
+  .reel-frame{width:min(100%,1200px); aspect-ratio:16/9; background:#000;}
+  .reel-frame iframe,.reel-frame video{width:100%; height:100%; border:0; display:block;}
+  .reel-close{position:absolute; top:1.2rem; right:1.2rem; background:none; border:1px solid var(--border-strong); color:var(--fg); width:44px; height:44px; cursor:pointer; font-size:1rem;}
+  .intro-text{
+    position:absolute; z-index:2; left:clamp(1rem,5vw,3.5rem); bottom:clamp(5.5rem,12vh,8rem);
+    max-width:min(92vw,40rem);
+  }
+  .intro-eyebrow{font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:#d9a85a; margin-bottom:1rem;}
+  .intro-title{
+    font-family:'Fraunces',serif; font-weight:400; letter-spacing:-.01em;
+    font-size:clamp(3rem,7.5vw,6.5rem); line-height:.95; display:flex; flex-direction:column; color:#f6f3ec;
+  }
+  .intro-title em{font-style:italic; color:#d9a85a; font-weight:300;}
+  .intro-status{
+    display:inline-flex; align-items:center; gap:.8rem; margin-top:2rem;
+    padding:1rem 1.6rem; border-radius:999px;
+    background:#d9a85a; color:#15130f; text-decoration:none;
+    font-size:1rem; font-weight:500; letter-spacing:.02em;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+    transition:background-color .25s, transform .25s;
+  }
+  .intro-status:hover{background:#e8bd74; transform:translateY(-1px);}
+  .intro-status:focus-visible{outline:2px solid #f6f3ec; outline-offset:3px;}
+  .intro-dot{width:9px; height:9px; border-radius:50%; background:#15130f; box-shadow:0 0 0 4px rgba(21,19,15,.2);}
+  .intro-sub{margin-top:1.4rem; font-size:.85rem; line-height:1.7; color:var(--fg-dim); max-width:34ch;}
+  .intro-enter{
+    position:absolute; z-index:2; right:clamp(1rem,5vw,3.5rem); bottom:clamp(2rem,5vh,3rem);
+    font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); text-decoration:none;
+  }
+  .intro-enter:hover{text-decoration:underline; text-underline-offset:.4em;}
+  @media(max-width:719px){
+    .intro-enter{display:none;}
+    .intro-reel{top:calc(var(--nav-h,4.6rem) + 1.2rem); right:clamp(1rem,5vw,3.5rem); left:clamp(1rem,5vw,3.5rem); transform:none; width:auto;}
+    .reel-play{width:52px; height:52px;}
+  }
+  /* ---------- Projets : images cadrées + bouton de vue ---------- */
+  .project-visual{padding:0; min-height:0; max-height:none; background:#0c0b08;}
+  .project-visual img{width:100%; height:auto; max-height:min(82vh,760px); object-fit:contain;}
+  .project-visual .img-wire, .project-visual .img-b{padding:0;}
+  .project-visual:hover .img-wire, .project-visual.slider:hover .img-b{opacity:0;}
+  .project-visual:hover .img-final, .project-visual.slider:hover .img-a{opacity:1;}
+  .project-visual.show-b .img-wire, .project-visual.show-b .img-b{opacity:1;}
+  .project-visual.show-b .img-final, .project-visual.show-b .img-a{opacity:0;}
+  .project-visual:focus-visible{outline:2px solid var(--accent); outline-offset:-2px;}
+  .view-toggle{position:absolute; left:.8rem; bottom:.8rem; z-index:3; display:flex;
+    background:rgba(21,19,15,.82); border:1px solid var(--border-strong); backdrop-filter:blur(4px);}
+  .view-toggle button{font:inherit; font-size:.72rem; letter-spacing:.06em; color:var(--fg-dim);
+    background:none; border:0; padding:0 .9rem; min-height:44px; cursor:pointer;}
+  .view-toggle button[aria-pressed="true"]{color:var(--fg); box-shadow:inset 0 -2px 0 var(--accent);}
+  .view-toggle button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px;}
+  .projects-tail{margin-top:clamp(2.5rem,5vw,5rem);}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+  .section-head-quiet{border-bottom:0; margin-bottom:2rem; padding-bottom:0;}
+  .section-lead{font-size:.85rem; color:var(--fg-dim);}
+  .lookdev-section{padding-top:0;}
+  /* ---------- Zones tactiles mobiles ---------- */
+  .tab{min-width:44px; text-align:center;}
+  @media(max-width:719px){
+    .nav-contact-link{padding:.9rem .4rem; margin:-.9rem 0;}
+    .antre-slider-labels .antre-view{min-height:44px; padding:.4rem .6rem;}
+    .intro-status{min-height:44px;}
+  }
+  /* ---------- Correctifs critique 3 ---------- */
+  .project{padding-bottom:0;}
+  .project .software-icons{position:static; margin:1.6rem 0 0; gap:.6rem;}
+  .project .software-tooltip{left:50%; right:auto; transform:translateX(-50%);}
+  .project .software-icons li:first-child .software-tooltip{left:0; transform:none;}
+  #antreSlider{display:none;}
+  .antre-project>.antre-views{padding:.8rem clamp(1rem,3vw,2rem);}
+  .antre-slider-labels{display:inline-flex; justify-content:flex-start; gap:0; border:1px solid var(--border-strong); background:rgba(21,19,15,.82);}
+  .antre-slider-labels .antre-view{min-height:44px; padding:0 1rem; font-size:.78rem; letter-spacing:.04em; color:var(--fg-dim); border:0; background:none; text-decoration:none;}
+  .antre-slider-labels .antre-view[aria-pressed="true"]{color:var(--fg); background:none; text-decoration:none; box-shadow:inset 0 -2px 0 var(--accent);}
+  .antre-hint{font-size:.75rem;}
+  .tab{min-height:44px;}
+  .practice-section{border-top:0; margin-top:0; padding-top:0;}
+  .practice-title{font-size:clamp(1.4rem,2.4vw,1.9rem); margin-bottom:.5rem;}
+  .tutorial-credit{font-size:.72rem;}
+  p{text-wrap:pretty;}
+  @media(max-width:719px){
+    .intro-text{bottom:clamp(2rem,6vh,4rem);}
+    .intro{background:
+      linear-gradient(180deg, rgba(21,19,15,.35) 0%, rgba(21,19,15,0) 15%, rgba(21,19,15,.15) 40%, rgba(21,19,15,.88) 68%, var(--bg) 100%),
+      url('images/intro-bg-day.jpg') 58% center / cover no-repeat, var(--bg);}
+  }
+  /* ---------- Correctifs critique 4 ---------- */
+  .intro-reel{width:min(46vw,680px); overflow:hidden; background:#000;}
+  .reel-loop{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .reel-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.7) 100%);}
+  .reel-play,.reel-meta{position:relative; z-index:1;}
+  .intro-reel:hover .reel-shade{background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 100%);}
+  .reel-sub{color:#cfc7b6;}
+  .antre-media{position:relative;}
+  .antre-project .antre-media>.antre-views{position:absolute; left:.8rem; top:.8rem; z-index:3; margin:0; padding:0; background:none; border:0;}
+  .view-toggle{top:.8rem; bottom:auto;}
+  .lookdev-card{position:relative;}
+  .lookdev-card figcaption h3{margin-bottom:0;}
+  .nav-contact-link{font-size:.75rem;}
+  .project-index{font-size:.75rem;}
+  .software-tooltip{font-size:.72rem;}
+  .tab{white-space:nowrap;}
+  #gallery img[tabindex]:focus-visible{outline:2px solid var(--accent); outline-offset:-3px;}
+  @media(max-width:719px){
+    nav{padding-top:.8rem; padding-bottom:.8rem;}
+    .tabs{gap:1.1rem; padding-top:.6rem;}
+    .tab{font-size:1.02rem; padding-bottom:.7rem;}
+    .intro-reel{width:auto;}
+    .project-visual{flex-direction:column; align-items:stretch;}
+    .project-visual .img-wire,.project-visual .img-b{bottom:45px; height:auto;}
+    .view-toggle,.antre-project .antre-media>.antre-views{position:static; display:flex; width:100%; border:0; border-top:1px solid var(--border-strong);}
+    .view-toggle button,.antre-slider-labels .antre-view{flex:1;}
+    .antre-slider-labels{display:flex; width:100%; border:0;}
+  }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-left">
-    <a href="#top" class="nav-mark">Ethan <span>Descombes</span></a>
+    <a href="#top" class="nav-mark"><span class="nav-egg" aria-hidden="true"><img src="images/tete-seuil.png" alt="" width="880" height="1044"></span>Ethan&nbsp;<span>Descombes</span></a>
     <a href="#contact" class="nav-contact-link">Contact</a>
   </div>
-  <ul class="nav-links">
-    <li><a href="#travaux" id="nav3DLink">3D Work</a></li>
-    <li><a href="#travaux" id="navLookdevLink">LookDev</a></li>
-    <li><a href="#travaux" id="navFxLink">FX</a></li>
-    <li><a href="#travaux" id="navPhotoLink">Photo</a></li>
-  </ul>
 </nav>
 
-<aside class="section-rail" aria-label="Portfolio sections">
-  <a href="#top" class="rail-home" aria-label="Back to top">↑</a>
-  <button type="button" data-panel="panel-work" aria-pressed="true">3D Work</button>
-  <button type="button" data-panel="panel-lookdev" aria-pressed="false">LookDev</button>
-  <button type="button" data-panel="panel-fx" aria-pressed="false">FX</button>
-  <button type="button" data-panel="panel-photo" aria-pressed="false">Photo</button>
-</aside>
-<section class="hero" id="top">
-  <div class="hero-eyebrow">Portfolio — 3D Artist</div>
-  <h1>Welcome <em>to my world</em>.</h1>
-  <p class="hero-sub">
-    3D student, second year at ESMA Nantes, passionate and driven. Here, you can
-    discover my work and my universe.
-  </p>
-  <div class="scroll-hint"><span>Scroll</span><span class="scroll-hint-arrow" aria-hidden="true">↓</span></div>
-</section>
-
-<section class="section" id="travaux">
-  <div class="tabs">
-    <button class="tab active" id="tabWork" data-target="panel-work">3D Work</button>
-    <button class="tab" id="tabLookdev" data-target="panel-lookdev">LookDev</button>
-    <button class="tab" id="tabFx" data-target="panel-fx">FX</button>
-    <button class="tab" id="tabPhoto" data-target="panel-photo">Photo</button>
+<section class="intro" id="top" aria-label="Introduction">
+  <div class="intro-text">
+    <div class="intro-eyebrow">Portfolio — 3D Generalist</div>
+    <h1 class="intro-title"><span>Ethan</span> <span><em>Descombes</em></span></h1>
+    <p class="intro-sub">3D generalist, second-year student at ESMA Nantes.</p>
+    <a href="#contact" class="intro-status"><span class="intro-dot" aria-hidden="true"></span><span>Looking for an internship</span></a>
   </div>
+  <!-- DEMO REEL : mettre le lien dans data-reel (YouTube, Vimeo ou fichier .mp4). Vide = "Coming soon". -->
+  <button type="button" class="intro-reel" id="reelCard" data-reel="videos/demo-reel.mp4" aria-label="Play demo reel 2026" hidden>
+    <video class="reel-loop" src="videos/reel-preview.mp4" poster="images/posters/demo-reel.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <span class="reel-shade" aria-hidden="true"></span>
+    <span class="reel-play" aria-hidden="true"></span>
+    <span class="reel-meta">
+      <span class="reel-title">Demo Reel 2026</span>
+      <span class="reel-sub" id="reelSub">Coming soon · 27 s</span>
+    </span>
+  </button>
+  <a href="#travaux" class="intro-enter">See my work ↓</a>
 </section>
+<div class="reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Demo reel" hidden>
+  <button type="button" class="reel-close" id="reelClose" aria-label="Close">✕</button>
+  <div class="reel-frame" id="reelFrame"></div>
+</div>
 
-<div class="tab-panel active" id="panel-work">
+
+
+<script>
+/* Demo reel : lien dans data-reel du bouton #reelCard */
+(function(){
+  const card = document.getElementById('reelCard'), modal = document.getElementById('reelModal'),
+        frame = document.getElementById('reelFrame'), close = document.getElementById('reelClose'),
+        sub = document.getElementById('reelSub');
+  if (!card) return;
+  const url = (card.dataset.reel || '').trim();
+  if (!url) return;            // pas encore de reel : la carte reste cachee
+  card.hidden = false; sub.textContent = 'Watch · 27 s · no sound';
+  const loop = card.querySelector('.reel-loop');
+  if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches){ loop.play().catch(function(){}); }
+  function embed(u){
+    let m = u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+    if (m) return '<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Demo reel"></iframe>';
+    m = u.match(/vimeo\.com\/(\d+)/);
+    if (m) return '<iframe src="https://player.vimeo.com/video/'+m[1]+'?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Demo reel"></iframe>';
+    return '<video src="'+u+'" controls autoplay playsinline></video>';
+  }
+  let last;
+  function open(){ last = document.activeElement; frame.innerHTML = embed(url); modal.hidden = false; document.body.style.overflow = 'hidden'; if (loop) loop.pause(); close.focus(); }
+  function shut(){ modal.hidden = true; frame.innerHTML = ''; document.body.style.overflow = ''; if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) loop.play().catch(function(){}); if (last) last.focus(); }
+  modal.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return;
+    const f = [close].concat(Array.prototype.slice.call(frame.querySelectorAll('video,iframe')));
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+  });
+  card.addEventListener('click', open);
+  close.addEventListener('click', shut);
+  modal.addEventListener('click', function(e){ if (e.target === modal) shut(); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) shut(); });
+})();
+</script>
+
+<div class="work" id="travaux">
+  <div class="tabs" role="tablist" aria-label="Portfolio sections">
+    <button class="tab active" id="tabWork" data-target="panel-work" data-hash="beauty" role="tab" aria-selected="true" aria-controls="panel-work">Beauty</button>
+    <button class="tab" id="tabLookdev" data-target="panel-lookdev" data-hash="lookdev" role="tab" aria-controls="panel-lookdev">LookDev</button>
+    <button class="tab" id="tabFx" data-target="panel-fx" data-hash="fx" role="tab" aria-controls="panel-fx">FX Practice</button>
+    <button class="tab" id="tabPhoto" data-target="panel-photo" data-hash="photo" role="tab" aria-controls="panel-photo">Photo</button>
+  </div>
+
+<div class="tab-panel active" id="panel-work" role="tabpanel" aria-labelledby="tabWork">
+<h2 class="sr-only">Beauty</h2>
 
 <div class="projects">
 
@@ -490,12 +672,11 @@
       data-lb-labels="L’Antre — Day|L’Antre — Night|L’Antre — Clay" data-lb-start="0">
       <img id="antreImage" src="images/antre-day.png" width="1920" height="1080" alt="L’Antre — daylight illuminates a seaplane and a wooden dock inside a coastal cave">
     </button>
-    <video id="antreBreakdown" class="antre-breakdown" controls playsinline preload="metadata" hidden aria-label="L’Antre — Breakdown">
+    <video poster="images/posters/antre-breakdown.jpg" id="antreBreakdown" class="antre-breakdown" controls playsinline preload="none" hidden aria-label="L’Antre — Breakdown">
       <source src="videos/antre-breakdown.mp4" type="video/mp4">
       <a href="videos/antre-breakdown.mp4">Watch the breakdown</a>
     </video>
-    </div>
-      <div class="antre-views antre-slider">
+      <div class="antre-views antre-slider view-toggle-host">
         <input id="antreSlider" type="range" min="0" max="3" step="0.01" value="0" aria-label="Render view" aria-valuetext="Day">
         <div class="antre-slider-labels">
           <button type="button" class="antre-view" data-view="0" aria-pressed="true">Day</button>
@@ -504,19 +685,18 @@
           <button type="button" class="antre-view" data-view="3" aria-pressed="false">Breakdown</button>
         </div>
       </div>
+    </div>
     <div class="project-info">
       <div class="project-index">Environment — Lighting study</div>
       <h3 id="antre-title">L’Antre</h3>
       <p class="project-desc">For this project, I imagined Nathan Drake’s hideout, inspired by Uncharted — my favourite video game series and a world that deeply resonates with me. I explored the scene through two distinct atmospheres: day and night.</p>
       <ul class="software-icons" aria-label="Software used">
-        <li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img src="images/software/maya.svg" alt="" width="28" height="28" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li>
-        <li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img src="images/software/renderman.ico" alt="" width="28" height="28"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li>
-        <li><span class="software-icon" tabindex="0" role="img" aria-label="Marvelous Designer"><img src="images/software/marvelous.png" alt="" width="28" height="28"><span class="software-tooltip" aria-hidden="true">Marvelous Designer</span></span></li>
-        <li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img src="images/software/painter.svg" alt="" width="28" height="28" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li>
-        <li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img src="images/software/photoshop.svg" alt="" width="28" height="28" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li>
+        <li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img loading="lazy" decoding="async" src="images/software/maya.svg" alt="" width="28" height="28" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li>
+        <li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img loading="lazy" decoding="async" src="images/software/renderman.ico" alt="" width="28" height="28"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li>
+        <li><span class="software-icon" tabindex="0" role="img" aria-label="Marvelous Designer"><img loading="lazy" decoding="async" src="images/software/marvelous.png" alt="" width="28" height="28"><span class="software-tooltip" aria-hidden="true">Marvelous Designer</span></span></li>
+        <li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img loading="lazy" decoding="async" src="images/software/painter.svg" alt="" width="28" height="28" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li>
+        <li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img loading="lazy" decoding="async" src="images/software/photoshop.svg" alt="" width="28" height="28" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li>
       </ul>
-
-      <p class="antre-hint">Slide to change view · Click the image to enlarge</p>
     </div>
   </article>
 
@@ -525,18 +705,18 @@
     <div class="project-visual slider"
       data-lb-srcs="2026_IFA_A2-3D2_DESCOMBES_Ethan_cohabitation-colocation_3D_Compo_01.png|2026_IFA_A2-3D2_DESCOMBES_Ethan_cohabitation-colocation_3D_Compo_02.png"
       data-lb-labels="View 1|View 2">
-      <img class="img-a" src="2026_IFA_A2-3D2_DESCOMBES_Ethan_cohabitation-colocation_3D_Compo_01.png" alt="Cohabitation colocation — vue 1">
-      <img class="img-b" src="2026_IFA_A2-3D2_DESCOMBES_Ethan_cohabitation-colocation_3D_Compo_02.png" alt="Le marin — vue 2">
+      <img width="1920" height="1080" loading="lazy" decoding="async" class="img-a" src="2026_IFA_A2-3D2_DESCOMBES_Ethan_cohabitation-colocation_3D_Compo_01.png" alt="The Lost Sailor — view 1">
+      <img width="1920" height="1080" loading="lazy" decoding="async" class="img-b" src="2026_IFA_A2-3D2_DESCOMBES_Ethan_cohabitation-colocation_3D_Compo_02.png" alt="The Lost Sailor — view 2">
     </div>
     <div class="project-info">
-      <div class="project-index">01 — Scene</div>
+      <div class="project-index">Scene — Two framings</div>
       <h3>The Lost Sailor</h3>
       <p class="project-desc">
-        End-of-first-year school project: create a 3D image declined into two framings.
+        End-of-first-year school project: create a 3D image shown in two framings.
         A sailor sinks into depression after losing his best friend, right as a young
         crewmate joins him in the middle of the tragedy.
       </p>
-      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Marvelous Designer"><img src="images/software/marvelous.png" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">Marvelous Designer</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
+      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img loading="lazy" decoding="async" src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img loading="lazy" decoding="async" src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Marvelous Designer"><img loading="lazy" decoding="async" src="images/software/marvelous.png" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">Marvelous Designer</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img loading="lazy" decoding="async" src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img loading="lazy" decoding="async" src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
     </div>
   </div>
 
@@ -544,17 +724,17 @@
     <div class="project-visual"
       data-lb-srcs="BUREAU_FINAL.jpg|WIREFRAME.jpg"
       data-lb-labels="Render|Wireframe">
-      <img class="img-final" src="BUREAU_FINAL.jpg" alt="Le bureau — rendu final">
-      <img class="img-wire" src="WIREFRAME.jpg" alt="Le bureau — wireframe">
+      <img width="1920" height="1080" loading="lazy" decoding="async" class="img-final" src="BUREAU_FINAL.jpg" alt="The Desk — final render">
+      <img width="1920" height="1080" loading="lazy" decoding="async" class="img-wire" src="WIREFRAME.jpg" alt="The Desk — wireframe">
     </div>
     <div class="project-info">
-      <div class="project-index">02 — Scene</div>
+      <div class="project-index">Scene</div>
       <h3>The Desk</h3>
       <p class="project-desc">
-        School project. I wanted to recreate a forger's desk, with fake passports of
-        my friends as a nod.
+        School project. I wanted to recreate a forger's desk, with my friends' faces on
+        the fake passports as a nod.
       </p>
-      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
+      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img loading="lazy" decoding="async" src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img loading="lazy" decoding="async" src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img loading="lazy" decoding="async" src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img loading="lazy" decoding="async" src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
     </div>
   </div>
 
@@ -562,17 +742,17 @@
     <div class="project-visual"
       data-lb-srcs="NATURE_MORTE_FINAL.jpg|NATURE_MORTE_WIREFRAME.jpg"
       data-lb-labels="Render|Wireframe">
-      <img class="img-final" src="NATURE_MORTE_FINAL.jpg" alt="Bureau de détective — rendu final">
-      <img class="img-wire" src="NATURE_MORTE_WIREFRAME.jpg" alt="Bureau de détective — wireframe">
+      <img width="1080" height="1920" loading="lazy" decoding="async" class="img-final" src="NATURE_MORTE_FINAL.jpg" alt="Vanitas — final render">
+      <img width="1080" height="1920" loading="lazy" decoding="async" class="img-wire" src="NATURE_MORTE_WIREFRAME.jpg" alt="Vanitas — wireframe">
     </div>
     <div class="project-info">
-      <div class="project-index">03 — Still life</div>
+      <div class="project-index">Still life — Chiaroscuro</div>
       <h3>Vanitas</h3>
       <p class="project-desc">
         A nod to Caravaggio, through one of his paintings and a very high-contrast
         image, in chiaroscuro. He's an artist I really admire.
       </p>
-      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Marvelous Designer"><img src="images/software/marvelous.png" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">Marvelous Designer</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
+      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img loading="lazy" decoding="async" src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img loading="lazy" decoding="async" src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Marvelous Designer"><img loading="lazy" decoding="async" src="images/software/marvelous.png" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">Marvelous Designer</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img loading="lazy" decoding="async" src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img loading="lazy" decoding="async" src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
     </div>
   </div>
 
@@ -580,131 +760,138 @@
     <div class="project-visual"
       data-lb-srcs="COMPO_TENNIS.jpg|Wireframe_tennis.jpg"
       data-lb-labels="Render|Wireframe">
-      <img class="img-final" src="COMPO_TENNIS.jpg" alt="Sneakers — rendu final">
-      <img class="img-wire" src="Wireframe_tennis.jpg" alt="Sneakers — wireframe">
+      <img width="1920" height="1080" loading="lazy" decoding="async" class="img-final" src="COMPO_TENNIS.jpg" alt="Sneakers — final render">
+      <img width="1920" height="1080" loading="lazy" decoding="async" class="img-wire" src="Wireframe_tennis.jpg" alt="Sneakers — wireframe">
     </div>
     <div class="project-info">
-      <div class="project-index">04 — Product</div>
+      <div class="project-index">Product — Realism study</div>
       <h3>Sneakers</h3>
       <p class="project-desc">
         A purely technical exercise: the goal was to be as realistic as possible.
       </p>
-      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
+      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img loading="lazy" decoding="async" src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img loading="lazy" decoding="async" src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img loading="lazy" decoding="async" src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img loading="lazy" decoding="async" src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
     </div>
   </div>
 
 </div>
 
-<div class="side-note" id="petit-dej">
-  <img src="PDJ_PBH.png" alt="Petit-déjeuner — rendu" class="lb-single"
-    data-lb-srcs="PDJ_PBH.png" data-lb-labels="Render" style="cursor:pointer;">
-  <div class="side-note-text">
-    <div class="project-index">05 — Study</div>
-    <h3>Breakfast</h3>
-    <p>The brief was to create a breakfast scene on a theme of our choice. I wanted to
-    depict a seemingly ordinary morning routine, then break it with the presence of
-    pills — one blue pill in particular.</p>
-    <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
+<div class="projects projects-tail">
+  <div class="project reverse" id="petit-dej">
+    <div class="project-visual" data-lb-srcs="PDJ_PBH.png" data-lb-labels="Render">
+      <img width="1920" height="1080" loading="lazy" decoding="async" class="img-final" src="PDJ_PBH.png" alt="Breakfast — final render">
+    </div>
+    <div class="project-info">
+      <div class="project-index">Study</div>
+      <h3>Breakfast</h3>
+      <p class="project-desc">The brief was to create a breakfast scene on a theme of our choice. I wanted to
+      depict a seemingly ordinary morning routine, then break it with the presence of
+      pills — one blue pill in particular.</p>
+      <ul class="software-icons" aria-label="Software used"><li><span class="software-icon" tabindex="0" role="img" aria-label="Maya"><img loading="lazy" decoding="async" src="images/software/maya.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Maya</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="RenderMan"><img loading="lazy" decoding="async" src="images/software/renderman.ico" alt="" width="22" height="22"><span class="software-tooltip" aria-hidden="true">RenderMan</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Substance Painter"><img loading="lazy" decoding="async" src="images/software/painter.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Substance Painter</span></span></li><li><span class="software-icon" tabindex="0" role="img" aria-label="Photoshop"><img loading="lazy" decoding="async" src="images/software/photoshop.svg" alt="" width="22" height="22" class="software-vector"><span class="software-tooltip" aria-hidden="true">Photoshop</span></span></li></ul>
+    </div>
   </div>
 </div>
 
 
 </div>
 
-<div class="tab-panel" id="panel-lookdev">
+<div class="tab-panel" id="panel-lookdev" role="tabpanel" aria-labelledby="tabLookdev">
 <section class="section lookdev-section" id="lookdev" aria-labelledby="lookdev-title">
-  <div class="section-head"><h2 id="lookdev-title">LookDev</h2><span class="section-num">Materials &amp; lighting</span></div>
+  <div class="section-head section-head-quiet"><h2 id="lookdev-title" class="sr-only">LookDev</h2><p class="section-lead">Materials &amp; lighting — turntables of individual assets.</p></div>
   <div class="lookdev-grid">
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="AK-47 look development" width="1920" height="1080">
+      <img loading="lazy" decoding="async" class="lookdev-still lb-single" src="images/descombes-ethan-beauty-talkie-default-compo.webp" width="800" height="450" alt="Walkie-talkie — beauty render, four views" data-lb-srcs="images/descombes-ethan-beauty-talkie-default-compo.webp" data-lb-labels="Walkie-Talkie — Beauty" tabindex="0" role="button">
+      <figcaption><h3>Walkie-Talkie</h3></figcaption>
+    </figure>
+    <figure class="lookdev-card">
+      <video poster="images/posters/ak47-lookdev.jpg" controls playsinline preload="none" aria-label="AK-47 look development" width="1920" height="1080">
         <source src="videos/ak47-lookdev.mp4" type="video/mp4">
         <a href="videos/ak47-lookdev.mp4">Watch the AK-47 look development video</a>
       </video>
-      <figcaption><h3>AK-47</h3><span>Look development</span></figcaption>
+      <figcaption><h3>AK-47</h3></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="Rocket launcher look development" width="1920" height="1080">
+      <video poster="images/posters/rocket-launcher-lookdev.jpg" controls playsinline preload="none" aria-label="Rocket launcher look development" width="1920" height="1080">
         <source src="videos/rocket-launcher-lookdev.mp4" type="video/mp4">
         <a href="videos/rocket-launcher-lookdev.mp4">Watch the rocket launcher look development video</a>
       </video>
-      <figcaption><h3>Rocket Launcher</h3><span>Look development</span></figcaption>
+      <figcaption><h3>Rocket Launcher</h3></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="Jewelry look development" width="1920" height="1080">
+      <video poster="images/posters/jewelry-lookdev.jpg" controls playsinline preload="none" aria-label="Jewelry look development" width="1920" height="1080">
         <source src="videos/jewelry-lookdev.mp4" type="video/mp4">
         <a href="videos/jewelry-lookdev.mp4">Watch the jewelry look development video</a>
       </video>
-      <figcaption><h3>Jewelry</h3><span>Look development</span></figcaption>
+      <figcaption><h3>Jewelry</h3></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="Grenade look development" width="1920" height="1080">
+      <video poster="images/posters/grenade-lookdev.jpg" controls playsinline preload="none" aria-label="Grenade look development" width="1920" height="1080">
         <source src="videos/grenade-lookdev.mp4" type="video/mp4">
         <a href="videos/grenade-lookdev.mp4">Watch the grenade look development video</a>
       </video>
-      <figcaption><h3>Grenade</h3><span>Look development</span></figcaption>
+      <figcaption><h3>Grenade</h3></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="Lamp look development" width="1920" height="1080">
+      <video poster="images/posters/lamp-lookdev.jpg" controls playsinline preload="none" aria-label="Lamp look development" width="1920" height="1080">
         <source src="videos/lamp-lookdev.mp4" type="video/mp4">
         <a href="videos/lamp-lookdev.mp4">Watch the lamp look development video</a>
       </video>
-      <figcaption><h3>Lamp</h3><span>Look development</span></figcaption>
+      <figcaption><h3>Lamp</h3></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="Plane look development" width="1920" height="1080">
+      <video poster="images/posters/plane-lookdev.jpg" controls playsinline preload="none" aria-label="Plane look development" width="1920" height="1080">
         <source src="videos/plane-lookdev.mp4" type="video/mp4">
         <a href="videos/plane-lookdev.mp4">Watch the plane look development video</a>
       </video>
-      <figcaption><h3>Plane</h3><span>Look development</span></figcaption>
+      <figcaption><h3>Plane</h3></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="Boat look development" width="1920" height="1080">
+      <video poster="images/posters/boat-lookdev.jpg" controls playsinline preload="none" aria-label="Boat look development" width="1920" height="1080">
         <source src="videos/boat-lookdev.mp4" type="video/mp4">
         <a href="videos/boat-lookdev.mp4">Watch the boat look development video</a>
       </video>
-      <figcaption><h3>Boat</h3><span>Look development</span></figcaption>
+      <figcaption><h3>Boat</h3></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="Wood look development" width="1920" height="1080">
+      <video poster="images/posters/wood-lookdev.jpg" controls playsinline preload="none" aria-label="Wood look development" width="1920" height="1080">
         <source src="videos/wood-lookdev.mp4" type="video/mp4">
         <a href="videos/wood-lookdev.mp4">Watch the wood look development video</a>
       </video>
-      <figcaption><h3>Wood</h3><span>Look development</span></figcaption>
+      <figcaption><h3>Wood</h3></figcaption>
     </figure>
   </div>
 </section>
 </div>
 
-<div class="tab-panel" id="panel-fx">
-<section class="section lookdev-section" id="fx" aria-labelledby="fx-title">
-  <div class="section-head"><h2 id="fx-title">FX</h2><span class="section-num">Simulation &amp; effects</span></div>
+<div class="tab-panel" id="panel-fx" role="tabpanel" aria-labelledby="tabFx">
+<section class="section lookdev-section practice-section" id="fx" aria-labelledby="fx-title">
+  <div class="section-head section-head-quiet"><h2 id="fx-title" class="sr-only">FX Practice</h2><p class="section-lead">FX tutorials followed to learn Houdini and Solaris.</p></div>
   <div class="lookdev-grid">
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="FX — Solaris Workflow Practice" width="1920" height="1080">
+      <video poster="images/posters/export_v05.jpg" controls playsinline preload="none" aria-label="FX — Solaris Workflow Practice" width="1920" height="1080">
         <source src="videos/export_v05.mp4" type="video/mp4">
         <a href="videos/export_v05.mp4">Watch Solaris Workflow Practice</a>
       </video>
-      <figcaption><h3>Solaris Workflow Practice</h3><span>Simulation &amp; effects</span><a class="tutorial-credit" href="https://voxyde.com" target="_blank" rel="noopener noreferrer">Tutorial from voxyde.com</a></figcaption>
+      <figcaption><h3>Solaris Workflow Practice</h3><a class="tutorial-credit" href="https://voxyde.com" target="_blank" rel="noopener noreferrer">Tutorial from voxyde.com</a></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="FX — Disintegration Practice" width="1920" height="1080">
-        <source src="videos/movies_simple_des.mov" type="video/mp4">
-        <a href="videos/movies_simple_des.mov">Watch Disintegration Practice</a>
+      <video poster="images/posters/movies_simple_des.jpg" controls playsinline preload="none" aria-label="FX — Disintegration Practice" width="1920" height="1080">
+        <source src="videos/movies_simple_des.mp4" type="video/mp4">
+        <a href="videos/movies_simple_des.mp4">Watch Disintegration Practice</a>
       </video>
-      <figcaption><h3>Disintegration Practice</h3><span>Simulation &amp; effects</span><a class="tutorial-credit" href="https://voxyde.com" target="_blank" rel="noopener noreferrer">Tutorial from voxyde.com</a></figcaption>
+      <figcaption><h3>Disintegration Practice</h3><a class="tutorial-credit" href="https://voxyde.com" target="_blank" rel="noopener noreferrer">Tutorial from voxyde.com</a></figcaption>
     </figure>
     <figure class="lookdev-card">
-      <video controls playsinline preload="metadata" aria-label="FX — Neural Network" width="1920" height="1080">
-        <source src="videos/neuralmovies_v01.mov" type="video/mp4">
-        <a href="videos/neuralmovies_v01.mov">Watch Neural Network</a>
+      <video poster="images/posters/neuralmovies_v01.jpg" controls playsinline preload="none" aria-label="FX — Neural Network" width="1920" height="1080">
+        <source src="videos/neuralmovies_v01.mp4" type="video/mp4">
+        <a href="videos/neuralmovies_v01.mp4">Watch Neural Network</a>
       </video>
-      <figcaption><h3>Neural Network</h3><span>Simulation &amp; effects</span><a class="tutorial-credit" href="https://voxyde.com" target="_blank" rel="noopener noreferrer">Tutorial from voxyde.com</a></figcaption>
+      <figcaption><h3>Neural Network</h3><a class="tutorial-credit" href="https://voxyde.com" target="_blank" rel="noopener noreferrer">Tutorial from voxyde.com</a></figcaption>
     </figure>
   </div>
 </section>
 </div>
 
-<div class="tab-panel" id="panel-photo">
+<div class="tab-panel" id="panel-photo" role="tabpanel" aria-labelledby="tabPhoto">
 
 <div class="photo-hero">
   <div class="photo-hero-eyebrow">Photography</div>
@@ -713,53 +900,56 @@
 </div>
 
 <div class="gallery" id="gallery">
-  <figure class="photo-item"><img src="photo-10.jpg" alt="Photograph 10" data-lb-srcs="photo-10.jpg" data-lb-labels="Photo 10"></figure>
-  <figure class="photo-item landscape"><img src="photo-12.jpg" alt="Photograph 12" data-lb-srcs="photo-12.jpg" data-lb-labels="Photo 12"></figure>
-  <figure class="photo-item"><img src="photo-03.jpg" alt="Photograph 3" data-lb-srcs="photo-03.jpg" data-lb-labels="Photo 3"></figure>
-  <figure class="photo-item"><img src="photo-04.jpg" alt="Photograph 4" data-lb-srcs="photo-04.jpg" data-lb-labels="Photo 4"></figure>
-  <figure class="photo-item"><img src="photo-05.jpg" alt="Photograph 5" data-lb-srcs="photo-05.jpg" data-lb-labels="Photo 5"></figure>
-  <figure class="photo-item landscape"><img src="photo-06.jpg" alt="Photograph 6" data-lb-srcs="photo-06.jpg" data-lb-labels="Photo 6"></figure>
-  <figure class="photo-item landscape"><img src="photo-08.jpg" alt="Photograph 8" data-lb-srcs="photo-08.jpg" data-lb-labels="Photo 8"></figure>
-  <figure class="photo-item"><img src="photo-09.jpg" alt="Photograph 9" data-lb-srcs="photo-09.jpg" data-lb-labels="Photo 9"></figure>
-  <figure class="photo-item"><img src="photo-11.jpg" alt="Photograph 11" data-lb-srcs="photo-11.jpg" data-lb-labels="Photo 11"></figure>
-  <figure class="photo-item landscape"><img src="photo-13.jpg" alt="Photograph 13" data-lb-srcs="photo-13.jpg" data-lb-labels="Photo 13"></figure>
-  <figure class="photo-item"><img src="photo-14.jpg" alt="Photograph 14" data-lb-srcs="photo-14.jpg" data-lb-labels="Photo 14"></figure>
-  <figure class="photo-item"><img src="photo-15.jpg" alt="Photograph 15" data-lb-srcs="photo-15.jpg" data-lb-labels="Photo 15"></figure>
-  <figure class="photo-item landscape"><img src="photo-16.jpg" alt="Photograph 16" data-lb-srcs="photo-16.jpg" data-lb-labels="Photo 16"></figure>
-  <figure class="photo-item"><img src="photo-17.jpg" alt="Photograph 17" data-lb-srcs="photo-17.jpg" data-lb-labels="Photo 17"></figure>
-  <figure class="photo-item landscape"><img src="photo-18.jpg" alt="Photograph 18" data-lb-srcs="photo-18.jpg" data-lb-labels="Photo 18"></figure>
-  <figure class="photo-item landscape"><img src="photo-19.jpg" alt="Photograph 19" data-lb-srcs="photo-19.jpg" data-lb-labels="Photo 19"></figure>
-  <figure class="photo-item"><img src="photo-20.jpg" alt="Photograph 20" data-lb-srcs="photo-20.jpg" data-lb-labels="Photo 20"></figure>
-  <figure class="photo-item"><img src="photo-21.jpg" alt="Photograph 21" data-lb-srcs="photo-21.jpg" data-lb-labels="Photo 21"></figure>
-  <figure class="photo-item"><img src="photo-22.jpg" alt="Photograph 22" data-lb-srcs="photo-22.jpg" data-lb-labels="Photo 22"></figure>
-  <figure class="photo-item landscape"><img src="photo-23.jpg" alt="Photograph 23" data-lb-srcs="photo-23.jpg" data-lb-labels="Photo 23"></figure>
-  <figure class="photo-item landscape"><img src="photo-24.jpg" alt="Photograph 24" data-lb-srcs="photo-24.jpg" data-lb-labels="Photo 24"></figure>
-  <figure class="photo-item landscape"><img src="photo-25.jpg" alt="Photograph 25" data-lb-srcs="photo-25.jpg" data-lb-labels="Photo 25"></figure>
-  <figure class="photo-item landscape"><img src="photo-26.jpg" alt="Photograph 26" data-lb-srcs="photo-26.jpg" data-lb-labels="Photo 26"></figure>
-  <figure class="photo-item"><img src="photo-27.jpg" alt="Photograph 27" data-lb-srcs="photo-27.jpg" data-lb-labels="Photo 27"></figure>
-  <figure class="photo-item landscape"><img src="photo-28.jpg" alt="Photograph 28" data-lb-srcs="photo-28.jpg" data-lb-labels="Photo 28"></figure>
-  <figure class="photo-item landscape"><img src="photo-29.jpg" alt="Photograph 29" data-lb-srcs="photo-29.jpg" data-lb-labels="Photo 29"></figure>
-  <figure class="photo-item landscape"><img src="photo-30.jpg" alt="Photograph 30" data-lb-srcs="photo-30.jpg" data-lb-labels="Photo 30"></figure>
-  <figure class="photo-item landscape"><img src="photo-31.jpg" alt="Photograph 31" data-lb-srcs="photo-31.jpg" data-lb-labels="Photo 31"></figure>
-  <figure class="photo-item"><img src="photo-32.jpg" alt="Photograph 32" data-lb-srcs="photo-32.jpg" data-lb-labels="Photo 32"></figure>
-  <figure class="photo-item landscape"><img src="photo-33.jpg" alt="Photograph 33" data-lb-srcs="photo-33.jpg" data-lb-labels="Photo 33"></figure>
-  <figure class="photo-item landscape"><img src="photo-34.jpg" alt="Photograph 34" data-lb-srcs="photo-34.jpg" data-lb-labels="Photo 34"></figure>
-  <figure class="photo-item"><img src="photo-35.jpg" alt="Photograph 35" data-lb-srcs="photo-35.jpg" data-lb-labels="Photo 35"></figure>
-  <figure class="photo-item landscape"><img src="photo-36.jpg" alt="Photograph 36" data-lb-srcs="photo-36.jpg" data-lb-labels="Photo 36"></figure>
-  <figure class="photo-item landscape"><img src="photo-01.jpg" alt="Photograph 1" data-lb-srcs="photo-01.jpg" data-lb-labels="Photo 1"></figure>
-  <figure class="photo-item landscape"><img src="photo-02.jpg" alt="Photograph 2" data-lb-srcs="photo-02.jpg" data-lb-labels="Photo 2"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-10.jpg" alt="Photograph 10" data-lb-srcs="photo-10.jpg" data-lb-labels="Photo 10"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-12.jpg" alt="Photograph 12" data-lb-srcs="photo-12.jpg" data-lb-labels="Photo 12"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-03.jpg" alt="Photograph 3" data-lb-srcs="photo-03.jpg" data-lb-labels="Photo 3"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-04.jpg" alt="Photograph 4" data-lb-srcs="photo-04.jpg" data-lb-labels="Photo 4"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-05.jpg" alt="Photograph 5" data-lb-srcs="photo-05.jpg" data-lb-labels="Photo 5"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-06.jpg" alt="Photograph 6" data-lb-srcs="photo-06.jpg" data-lb-labels="Photo 6"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1012" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-08.jpg" alt="Photograph 8" data-lb-srcs="photo-08.jpg" data-lb-labels="Photo 8"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-09.jpg" alt="Photograph 9" data-lb-srcs="photo-09.jpg" data-lb-labels="Photo 9"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-11.jpg" alt="Photograph 11" data-lb-srcs="photo-11.jpg" data-lb-labels="Photo 11"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-13.jpg" alt="Photograph 13" data-lb-srcs="photo-13.jpg" data-lb-labels="Photo 13"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-14.jpg" alt="Photograph 14" data-lb-srcs="photo-14.jpg" data-lb-labels="Photo 14"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-15.jpg" alt="Photograph 15" data-lb-srcs="photo-15.jpg" data-lb-labels="Photo 15"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-16.jpg" alt="Photograph 16" data-lb-srcs="photo-16.jpg" data-lb-labels="Photo 16"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-17.jpg" alt="Photograph 17" data-lb-srcs="photo-17.jpg" data-lb-labels="Photo 17"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-18.jpg" alt="Photograph 18" data-lb-srcs="photo-18.jpg" data-lb-labels="Photo 18"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-19.jpg" alt="Photograph 19" data-lb-srcs="photo-19.jpg" data-lb-labels="Photo 19"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-20.jpg" alt="Photograph 20" data-lb-srcs="photo-20.jpg" data-lb-labels="Photo 20"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-21.jpg" alt="Photograph 21" data-lb-srcs="photo-21.jpg" data-lb-labels="Photo 21"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-22.jpg" alt="Photograph 22" data-lb-srcs="photo-22.jpg" data-lb-labels="Photo 22"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1012" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-23.jpg" alt="Photograph 23" data-lb-srcs="photo-23.jpg" data-lb-labels="Photo 23"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1012" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-24.jpg" alt="Photograph 24" data-lb-srcs="photo-24.jpg" data-lb-labels="Photo 24"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-25.jpg" alt="Photograph 25" data-lb-srcs="photo-25.jpg" data-lb-labels="Photo 25"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-26.jpg" alt="Photograph 26" data-lb-srcs="photo-26.jpg" data-lb-labels="Photo 26"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-27.jpg" alt="Photograph 27" data-lb-srcs="photo-27.jpg" data-lb-labels="Photo 27"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1012" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-28.jpg" alt="Photograph 28" data-lb-srcs="photo-28.jpg" data-lb-labels="Photo 28"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-29.jpg" alt="Photograph 29" data-lb-srcs="photo-29.jpg" data-lb-labels="Photo 29"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-30.jpg" alt="Photograph 30" data-lb-srcs="photo-30.jpg" data-lb-labels="Photo 30"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1012" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-31.jpg" alt="Photograph 31" data-lb-srcs="photo-31.jpg" data-lb-labels="Photo 31"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-32.jpg" alt="Photograph 32" data-lb-srcs="photo-32.jpg" data-lb-labels="Photo 32"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-33.jpg" alt="Photograph 33" data-lb-srcs="photo-33.jpg" data-lb-labels="Photo 33"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-34.jpg" alt="Photograph 34" data-lb-srcs="photo-34.jpg" data-lb-labels="Photo 34"></figure>
+  <figure class="photo-item"><img width="1200" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-35.jpg" alt="Photograph 35" data-lb-srcs="photo-35.jpg" data-lb-labels="Photo 35"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1012" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-36.jpg" alt="Photograph 36" data-lb-srcs="photo-36.jpg" data-lb-labels="Photo 36"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1800" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-01.jpg" alt="Photograph 1" data-lb-srcs="photo-01.jpg" data-lb-labels="Photo 1"></figure>
+  <figure class="photo-item landscape"><img width="1800" height="1200" tabindex="0" role="button" loading="lazy" decoding="async" src="photo-02.jpg" alt="Photograph 2" data-lb-srcs="photo-02.jpg" data-lb-labels="Photo 2"></figure>
 </div>
 </div>
 
+</div><!-- /work -->
+
 <footer id="contact">
-  <h2>Let's talk about your next project.</h2>
-  <div class="contact-row">
+  <div class="contact-main">
+    <h2 class="contact-eyebrow">Contact</h2>
+    <p class="contact-pitch">I'm looking for a 3D generalist internship. Feel free to reach out for dates and details.</p>
     <div class="contact-links">
       <a href="mailto:e.descombes.pro@gmail.com">e.descombes.pro@gmail.com</a>
-      <a href="https://www.instagram.com/ethann.dcb/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a class="contact-secondary" href="https://www.instagram.com/ethann.dcb/" target="_blank" rel="noopener">Instagram ↗</a>
     </div>
-    <div class="foot-meta">© 2026 Ethan Descombes — All rights reserved</div>
   </div>
+  <div class="foot-meta">© 2026 Ethan Descombes — All rights reserved</div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -777,46 +967,54 @@
 
 <script>
 (function(){
-  // Tabs: 3D Work / Photo
+  // Onglets : Beauty / LookDev / FX / Photo, avec lien direct (#beauty, #lookdev, #fx, #photo)
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('.tab-panel');
-  document.querySelectorAll('.section-rail [data-panel]').forEach(function(button){
-    button.addEventListener('click',function(){activateTab(button.dataset.panel);});
-  });
-  function activateTab(targetId){
-    document.querySelectorAll('.section-rail [data-panel]').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.panel===targetId));});
+  const work = document.getElementById('travaux');
+  const nav = document.querySelector('nav');
+  function setNavH(){ if(nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
+  setNavH(); addEventListener('resize', setNavH);
+  function activateTab(targetId, opts){
+    opts = opts || {};
     document.querySelectorAll('video').forEach(function(video){video.pause();});
-    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.target === targetId); });
+    tabs.forEach(function(t){
+      const on = t.dataset.target === targetId;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
     panels.forEach(function(p){ p.classList.toggle('active', p.id === targetId); });
-    if (targetId === 'panel-photo' && window.__layoutPhotoGrid){
-      setTimeout(window.__layoutPhotoGrid, 50);
-    }
-    const targetPanel = document.getElementById(targetId);
-    if (targetPanel){
-      setTimeout(function(){
-        targetPanel.scrollIntoView({ behavior:'smooth', block:'start' });
-      }, 60);
+    if (targetId === 'panel-photo' && window.__layoutPhotoGrid){ setTimeout(window.__layoutPhotoGrid, 50); }
+    const tab = document.querySelector('.tab[data-target="' + targetId + '"]');
+    if (tab && opts.updateHash !== false){ history.replaceState(null, '', '#' + tab.dataset.hash); }
+    // remonter au début des projets seulement si on est déjà plus bas
+    if (work && opts.scroll !== false && work.getBoundingClientRect().top < 0){
+      work.scrollIntoView({ behavior: opts.instant ? 'auto' : 'smooth', block:'start' });
     }
   }
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){ activateTab(t.dataset.target); });
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ activateTab(t.dataset.target); }); });
+  const tabList = Array.prototype.slice.call(tabs);
+  tabList.forEach(function(t, i){
+    t.addEventListener('keydown', function(e){
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabList.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + tabList.length) % tabList.length;
+      if (e.key === 'Home') j = 0;
+      if (e.key === 'End') j = tabList.length - 1;
+      if (j === null) return;
+      e.preventDefault(); tabList[j].focus(); activateTab(tabList[j].dataset.target, {scroll:false});
+    });
   });
-  const nav3DLink = document.getElementById('nav3DLink');
-  if (nav3DLink){
-    nav3DLink.addEventListener('click', function(e){
-      e.preventDefault();
-      activateTab('panel-work');
-    });
+  function fromHash(instant){
+    const h = location.hash.replace('#','');
+    const tab = document.querySelector('.tab[data-hash="' + h + '"]');
+    if (!tab) return;
+    activateTab(tab.dataset.target, {updateHash:false, scroll:false});
+    const target = work;
+    if (target) target.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block:'start' });
   }
-  document.getElementById('navLookdevLink').addEventListener('click', function(e){e.preventDefault();activateTab('panel-lookdev');});
-  document.getElementById('navFxLink').addEventListener('click', function(e){e.preventDefault();activateTab('panel-fx');});
-  const navPhotoLink = document.getElementById('navPhotoLink');
-  if (navPhotoLink){
-    navPhotoLink.addEventListener('click', function(e){
-      e.preventDefault();
-      activateTab('panel-photo');
-    });
-  }
+  addEventListener('hashchange', function(){ fromHash(false); });
+  fromHash(true);
+  addEventListener('load', function(){ if (location.hash && location.hash !== '#travaux' && location.hash !== '#top' && location.hash !== '#contact') fromHash(true); });
 })();
 
 (function(){
@@ -965,11 +1163,38 @@
     if(returnFocus) returnFocus.focus();
   }
 
+
+  // Bouton Rendu / Wireframe (ou Vue 1 / Vue 2) sur les cartes à deux images + accès clavier
+  document.querySelectorAll('.project-visual[data-lb-srcs]').forEach(function(el){
+    const name = (el.parentElement.querySelector('h3') || {}).textContent || 'project';
+    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+    el.setAttribute('aria-label','Enlarge ' + name);
+    el.addEventListener('keydown', function(e){ if (e.target === el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); el.click(); } });
+    const labs = (el.getAttribute('data-lb-labels') || '').split('|');
+    if (labs.length < 2) return;
+    const bar = document.createElement('div'); bar.className = 'view-toggle';
+    labs.forEach(function(lab, i){
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = lab;
+      b.setAttribute('aria-pressed', String(i === 0));
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        el.classList.toggle('show-b', i === 1); el.dataset.lbStart = i;
+        bar.querySelectorAll('button').forEach(function(x, j){ x.setAttribute('aria-pressed', String(j === i)); });
+      });
+      b.addEventListener('keydown', function(e){ e.stopPropagation(); });
+      bar.appendChild(b);
+    });
+    el.appendChild(bar);
+  });
+
   // Project visuals (final/wireframe, view 1/2, single studies): local pair navigation
   document.querySelectorAll('.project-visual[data-lb-srcs], .lb-single[data-lb-srcs]').forEach(function(el){
     el.addEventListener('click', function(){
       const srcs = el.getAttribute('data-lb-srcs').split('|');
-      const labs = (el.getAttribute('data-lb-labels') || '').split('|');
+      let labs = (el.getAttribute('data-lb-labels') || '').split('|');
+      const card = el.closest('.project');
+      const pname = card && card.querySelector('h3') ? card.querySelector('h3').textContent : '';
+      if (pname && !el.classList.contains('antre-stage')) labs = labs.map(function(l){ return pname + ' — ' + l; });
       openLightbox(srcs, labs, Number(el.dataset.lbStart) || 0);
     });
   });
@@ -1048,7 +1273,7 @@
       if(!sliding) slider.value = String(i);
       paintProgress();
       slider.setAttribute('aria-valuetext', button.textContent);
-      hint.textContent = isVideo ? 'Play the breakdown · Fullscreen available in the player' : 'Slide to change view · Click the image to enlarge';
+      if (hint) hint.textContent = isVideo ? 'Play the breakdown · Fullscreen available in the player' : 'Choose a view · Click the image to enlarge';
       if (!isVideo) {
       img.src = sources[i];
       img.alt = descriptions[i];
@@ -1062,6 +1287,9 @@
 
 
 // Keep one look development video playing at a time.
+document.querySelectorAll('#gallery img[tabindex]').forEach(function(img){
+  img.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); img.click(); } });
+});
 document.querySelectorAll('.lookdev-card video').forEach(function(video){
   video.addEventListener('play',function(){
     document.querySelectorAll('.lookdev-card video').forEach(function(other){if(other!==video)other.pause();});
